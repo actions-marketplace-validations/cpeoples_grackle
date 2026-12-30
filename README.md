@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/cpeoples/grackle/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/cpeoples/grackle/ci.yml?branch=main&label=CI&style=flat-square&logo=github&logoColor=white" alt="CI" /></a>&nbsp;&nbsp;
   <a href="https://scorecard.dev/viewer/?uri=github.com/cpeoples/grackle"><img src="https://img.shields.io/ossf-scorecard/github.com/cpeoples/grackle?style=flat-square&label=OpenSSF%20Scorecard" alt="OpenSSF Scorecard" /></a>&nbsp;&nbsp;
+  <a href="https://www.bestpractices.dev/projects/15334"><img src="https://img.shields.io/cii/level/15334?style=flat-square&label=OpenSSF%20Best%20Practices" alt="OpenSSF Best Practices" /></a>&nbsp;&nbsp;
   <a href="https://github.com/cpeoples/grackle/security/code-scanning"><img src="https://img.shields.io/github/actions/workflow/status/cpeoples/grackle/codeql.yml?branch=main&label=CodeQL&style=flat-square&logo=github&logoColor=white" alt="CodeQL" /></a>&nbsp;&nbsp;
   <a href="https://github.com/cpeoples/grackle/actions/workflows/cargo-audit.yml"><img src="https://img.shields.io/github/actions/workflow/status/cpeoples/grackle/cargo-audit.yml?branch=main&label=cargo-audit&style=flat-square&logo=rust&logoColor=white" alt="cargo-audit" /></a>&nbsp;&nbsp;
   <a href="src/rules"><img src="https://img.shields.io/badge/Rules-40-blue?style=flat-square&logo=rust&logoColor=white" alt="Rules" /></a>&nbsp;&nbsp;
@@ -74,7 +75,10 @@ must hold for a finding to fire:
    default it does not narrow.
 
 Review-only agents (`contents: read`, comment scope) and gated agents are not
-flagged.
+flagged. Neither is a `claude-code-action` job under `--permission-mode auto`
+that grants no shell and lists the exec/write tools in `--disallowedTools`,
+since `auto` only auto-approves tools that were granted; a stronger mode or a
+`Bash` grant still fires.
 
 **Secret exfiltration without repository write (HIGH).** A separate rule fires
 one tier lower when conditions 1 and 2 hold but the job is *not* provably
